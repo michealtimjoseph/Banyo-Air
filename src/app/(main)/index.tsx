@@ -18,10 +18,10 @@ export default function Dashboard() {
   return <Page title="Banyo Air" subtitle={account?.role === 'administrator' ? 'Administrator dashboard' : 'Maintenance dashboard'}
     right={<Pressable accessibilityLabel="Open alerts" accessibilityRole="button" onPress={() => router.navigate('/alerts')} style={{ padding: 13, backgroundColor: C.card, borderRadius: 14 }}><Icon name="notifications-outline" /></Pressable>}>
     <Card style={{ backgroundColor: C.navy, borderColor: C.navy, padding: 20 }}>
-      <View style={S.between}><View style={{ gap: 4, flex: 1 }}><Text style={{ fontSize: 14, color: '#C5E4DB' }}>Live monitoring</Text><Text style={{ fontSize: 22, color: '#fff', fontWeight: '800' }}>Restroom 01</Text></View><Pill label={data.connected ? '● Online' : '● Offline'} tone={data.connected ? 'green' : 'red'} /></View>
-      <Text style={{ color: '#D5E9E5', fontSize: 14 }}>Simulated device · BA-001</Text>
+      <View style={S.between}><View style={{ gap: 4, flex: 1 }}><Text style={{ fontSize: 14, color: C.onNavyMuted }}>Live monitoring</Text><Text style={{ fontSize: 22, color: '#fff', fontWeight: '800' }}>Restroom 01</Text></View><Pill label={data.connected ? '● Online' : '● Offline'} tone={data.connected ? 'green' : 'red'} /></View>
+      <Text style={{ color: C.onNavyMuted, fontSize: 14 }}>Simulated device · BA-001</Text>
       <Text style={{ color: '#fff', fontSize: 16, fontWeight: '600' }}>{!data.connected ? 'Connection interrupted' : active.length ? 'Attention required' : 'Environmental conditions normal'}</Text>
-      <Text style={{ color: '#C5E4DB', fontSize: 12 }}>{reading ? 'Last reading ' + new Date(reading.time).toLocaleTimeString() : 'Waiting for reading'}</Text>
+      <Text style={{ color: C.onNavyMuted, fontSize: 12 }}>{reading ? 'Last reading ' + new Date(reading.time).toLocaleTimeString() : 'Waiting for reading'}</Text>
     </Card>
     <View style={S.between}><Text style={S.heading}>Sensor readings</Text><Pill label={data.connected ? 'Every 5s' : 'Last known'} tone={data.connected ? 'green' : 'gray'} /></View>
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>

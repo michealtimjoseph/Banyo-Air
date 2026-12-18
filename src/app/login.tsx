@@ -1,11 +1,12 @@
-import { Button, C, Card, Field, Icon, S } from '@/features/ui';
+import { Button, C, Card, Field, S } from '@/features/ui';
 import { useStore } from '@/state/store';
 import { useState } from 'react';
+import { Image } from 'expo-image';
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function LoginScreen() {
-  const { login, data } = useStore();
+  const { login } = useStore();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [visible, setVisible] = useState(false);
@@ -15,7 +16,7 @@ export default function LoginScreen() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignSelf: 'center', width: '100%', maxWidth: 480, padding: 24, gap: 24 }}>
         <View style={{ alignItems: 'center', gap: 9 }}>
-          <View style={{ width: 78, height: 78, borderRadius: 25, backgroundColor: C.primary, alignItems: 'center', justifyContent: 'center' }}><Icon name="leaf" color="#fff" size={40} /></View>
+          <Image source={require('@/assets/images/banyo-logo.png')} style={{ width: 116, height: 116 }} contentFit="contain" accessibilityLabel="BanyoAir logo" />
           <Text style={[S.title, { fontSize: 34 }]}>Banyo Air</Text>
           <Text style={S.muted}>Smart restroom ventilation</Text>
         </View>

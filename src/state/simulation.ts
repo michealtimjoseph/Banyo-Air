@@ -35,9 +35,9 @@ export const scenarios: { id: Scenario; title: string; description: string }[] =
 ];
 export const metrics: { id: Metric; label: string; unit: string; color: string }[] = [
   { id: 'temperature', label: 'Temperature', unit: '°C', color: '#E28B40' },
-  { id: 'humidity', label: 'Humidity', unit: '%', color: '#3396C7' },
+  { id: 'humidity', label: 'Humidity', unit: '%', color: '#0068D8' },
   { id: 'gas', label: 'Gas response', unit: '%', color: '#775BC2' },
-  { id: 'rpm', label: 'Fan speed', unit: 'RPM', color: '#188A77' },
+  { id: 'rpm', label: 'Fan speed', unit: 'RPM', color: '#002878' },
 ];
 export const defaults: Settings = { temperature: 32, humidity: 70, gas: 60, boostMinutes: 5, automatic: true };
 

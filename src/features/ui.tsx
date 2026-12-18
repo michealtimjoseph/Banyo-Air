@@ -4,7 +4,21 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInpu
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useStore } from '@/state/store';
 
-export const C = { bg: '#F4F7F8', card: '#FFFFFF', ink: '#16332F', muted: '#647B78', primary: '#087F70', pale: '#E3F3EF', border: '#DDE8E5', red: '#BA433D', amber: '#A96616', navy: '#183F3A' };
+export const C = {
+  bg: '#F2F6FC',
+  card: '#FFFFFF',
+  ink: '#112B52',
+  muted: '#526680',
+  primary: '#0068D8',
+  pale: '#E4F0FF',
+  border: '#D8E4F4',
+  navy: '#002878',
+  onNavyMuted: '#D5E6FF',
+  red: '#BA433D',
+  amber: '#A96616',
+  success: '#087D54',
+  successPale: '#E2F4EA',
+};
 export type IconName = ComponentProps<typeof Ionicons>['name'];
 export function Icon({ name, size = 22, color = C.primary }: { name: IconName; size?: number; color?: string }) {
   return <Ionicons accessible={false} name={name} size={size} color={color} />;
@@ -52,10 +66,10 @@ export function DetailsToggle({ expanded, onPress }: { expanded: boolean; onPres
   </Pressable>;
 }
 export function Field({ label, ...props }: TextInputProps & { label: string }) {
-  return <View style={{ gap: 6 }}><Text style={S.label}>{label}</Text><TextInput {...props} accessibilityLabel={label} placeholderTextColor="#8B9C99" style={[S.input, props.multiline && { minHeight: 90, textAlignVertical: 'top' }]} /></View>;
+  return <View style={{ gap: 6 }}><Text style={S.label}>{label}</Text><TextInput {...props} accessibilityLabel={label} placeholderTextColor="#71849C" style={[S.input, props.multiline && { minHeight: 90, textAlignVertical: 'top' }]} /></View>;
 }
 export function Pill({ label, tone = 'green' }: { label: string; tone?: 'green' | 'red' | 'amber' | 'gray' }) {
-  const colors = { green: [C.pale, C.primary], red: ['#FCEBE9', C.red], amber: ['#FFF1DC', C.amber], gray: ['#E8EEEC', C.muted] }[tone];
+  const colors = { green: [C.successPale, C.success], red: ['#FCEBE9', C.red], amber: ['#FFF1DC', C.amber], gray: ['#E7EDF5', C.muted] }[tone];
   return <View style={{ backgroundColor: colors[0], paddingHorizontal: 10, paddingVertical: 5, borderRadius: 30, alignSelf: 'flex-start' }}><Text style={{ fontSize: 12, fontWeight: '700', color: colors[1] }}>{label}</Text></View>;
 }
 export function Choice({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
